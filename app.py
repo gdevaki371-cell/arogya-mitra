@@ -162,22 +162,6 @@ with tab6:
             med_text = "ORS every 15 minutes, small sips. No spicy food."
             telugu_med = "ORS koncham koncham ga thapandi."
         st.success(f"**Prescription for {v_name}:**")
-        # --- BROWSER VOICE (works on Cloud) ---
-import streamlit.components.v1 as components
-
-voice_text = f"{medicine}. {dosage}. {instructions}. {telugu_text}"
-voice_html = f"""
-<button onclick="speak()" style="padding:12px 20px; background:#25D366; color:white; border:none; border-radius:10px; font-size:16px; cursor:pointer;">🔊 Speak Prescription</button>
-<script>
-function speak(){{
-  var msg = new SpeechSynthesisUtterance(`{voice_text}`);
-  msg.lang = 'te-IN';
-  msg.rate = 0.9;
-  window.speechSynthesis.speak(msg);
-}}
-</script>
-"""
-components.html(voice_html, height=60)
         st.write(f"💊 {med_text}")
         st.write(f"🗣️ Telugu: {telugu_med}")
         try:
